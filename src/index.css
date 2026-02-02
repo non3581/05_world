@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* 1. ประกาศชื่อตัวแปรและค่าเริ่มต้น (Light Mode) ไว้ที่นี่ */
+@theme {
+  --color-app-bg: #f9fafb;
+  --color-card-bg: #ffffff;
+  --color-text-main: #111827;
+}
+
+/* 2. การ Override ค่าเมื่อเป็น Dark Mode ให้ทำข้างนอก @theme โดยใช้ standard CSS */
+/* Tailwind v4 จะฉลาดพอที่จะรู้ว่าเมื่อ .dark โผล่มา ให้เปลี่ยนค่าตัวแปรเหล่านี้ */
+.dark {
+  --color-app-bg: #202c37;
+  --color-card-bg: #2b3945;
+  --color-text-main: #ffffff;
+  /* button */
+  --button-bg: #2b3945;
+  --button-text: #ffffff;
+  --button-hover-bg: #3c4a57;
+  --button-hover-text: #ffffff;
+}
+
+/* 3. จัดการ Body ให้เรียบร้อย */
+body {
+  background-color: var(--color-app-bg);
+  color: var(--color-text-main);
+  transition: background-color 0.3s, color 0.3s;
+}
+button{
+  cursor: pointer;
+}
